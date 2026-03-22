@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Moderator Bewerbung</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f0f0f;
+    color: white;
+    margin: 0;
+}
+
+.container {
+    width: 800px;
+    max-width: 95%;
+    margin: 40px auto;
+    background: #1a1a1a;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* TEXT */
+.text-block {
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* CHECKBOX */
+.checkbox label {
+    display: inline-flex; 
+    align-items: center;
+    gap: 5px;
+}
+
+/* INPUTS */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #2a2a2a;
+    color: white;
+    box-sizing: border-box;
+}
+
+textarea {
+    height: 110px;
+    resize: none; 
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* FEHLER */
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+button {
+    background: #5865F2;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Submit Button Seite 3 */
+.submit, .nav button {
+    height: 45px; /* gleiche Höhe für alle Buttons */
+}
+
+.submit {
+    width: auto; 
+    margin-top: 20px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+/* LISTEN AUF SEITE 1 */
+.text-block ul {
+    margin: 10px 0 0 20px;
+    padding: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SEITE 1 -->
+<div id="page1" class="page active">
+<h1>Willkommen zur Bewerbung!</h1>
+
+<div class="text-block">
+<b>Aufgaben</b><br>
+Ein Moderator auf Twitch übernimmt viele wichtige Aufgaben:
+<ul>
+<li>Aktiv im Chat sein und Zuschauer freundlich begrüßen</li>
+<li>Die Regeln kennen und sie ruhig, aber konsequent durchsetzen</li>
+<li>Ein Vorbild sein und auch in hitzigen Situationen neutral bleiben</li>
+<li>Mit den anderen Mods offen im Team kommunizieren</li>
+<li>Verantwortung übernehmen und zuverlässig sein</li>
+<li>Bei Anliegen oder Problemen immer die Headmods, Admins oder Traum2 direkt kontaktieren</li>
+</ul>
+<p>Bitte lies dir alles aufmerksam durch, bevor du deine Antworten abgibst.<br>
+Wenn du hier auf „Verstanden“ klickst, bestätigst du, dass wir deine Bewerbung direkt ignorieren und nicht weiter beachten. Sie zählt damit automatisch als abgelehnt.<br>
+Kleine Details sind wichtig – denn nur wer genau hinschaut, zeigt, dass er oder sie wirklich geeignet ist.</p>
+<div class="checkbox">
+<label><input type="checkbox" id="c1"> Verstanden</label>
+</div>
+</div>
+
+<div class="text-block">
+<b>Testphase</b><br>
+Falls du als Moderator angenommen wirst, beginnt eine zweiwöchige Testphase, in der du dich beweisen musst. Die aktuellen Moderatoren und Headmoderatoren werden dich beobachten. Wenn alles gut läuft, wirst du offizieller Moderator.
+<div class="checkbox">
+<label><input type="checkbox" id="c2"> Verstanden</label>
+</div>
+</div>
+
+<div class="text-block">
+<b>Rückmeldung</b><br>
+Nachdem du deine Bewerbung abgeschickt hast, erhältst du innerhalb der nächsten Tage eine Rückmeldung. Falls du angenommen wirst, bekommst du alle weiteren Informationen per DM.
+<div class="checkbox">
+<label><input type="checkbox" id="c3"> Verstanden</label>
+</div>
+</div>
+
+<div class="nav">
+<div></div>
+<button onclick="nextPage(2)">Weiter →</button>
+</div>
+</div>
+
+<!-- SEITE 2 -->
+<div id="page2" class="page">
+<h1>Informationen zu dir</h1>
+
+<div class="form-group">
+<label>Twitch Name:</label>
+<input id="twitch">
+<div class="error" id="err_twitch"></div>
+</div>
+
+<div class="form-group">
+<label>Discord Name:</label>
+<input id="discord">
+<div class="error" id="err_discord"></div>
+</div>
+
+<div class="form-group">
+<label>Alter:</label>
+<input type="number" id="alter">
+<div class="error" id="err_alter"></div>
+</div>
+
+<div class="form-group">
+<label>Watchtime bei Traum2 (!wt im Chat):</label>
+<input id="watchtime">
+<div class="error" id="err_watchtime"></div>
+</div>
+
+<div class="form-group">
+<label>Hast du Erfahrungen als Twitchmod? Wenn ja welche und bei wem?</label>
+<textarea id="erfahrung"></textarea>
+<div class="error" id="err_erfahrung"></div>
+</div>
+
+<div class="form-group">
+<label>Warum möchtest du bei Traum2 ins Mod-Team?</label>
+<textarea id="warum"></textarea>
+<div class="error" id="err_warum"></div>
+</div>
+
+<div class="nav">
+<button onclick="nextPage(1)">← Zurück</button>
+<button onclick="validatePage2()">Weiter →</button>
+</div>
+</div>
+
+<!-- SEITE 3 -->
+<div id="page3" class="page">
+<h1>Situationen</h1>
+
+<div class="grid">
+<div>
+<img src="bild1.png">
+<textarea id="s1"></textarea>
+<div class="error" id="err_s1"></div>
+</div>
+
+<div>
+<img src="bild2.png">
+<textarea id="s2"></textarea>
+<div class="error" id="err_s2"></div>
+</div>
+
+<div>
+<img src="bild3.png">
+<textarea id="s3"></textarea>
+<div class="error" id="err_s3"></div>
+</div>
+
+<div>
+<img src="bild4.png">
+<textarea id="s4"></textarea>
+<div class="error" id="err_s4"></div>
+</div>
+</div>
+
+<div class="nav">
+<button onclick="nextPage(2)">← Zurück</button>
+<button class="submit" onclick="send()">Bewerbung absenden</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function nextPage(p){
+document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+document.getElementById("page"+p).classList.add("active");
+}
+
+function validatePage2(){
+let ok=true;
+["twitch","discord","alter","watchtime","erfahrung","warum"].forEach(id=>{
+if(!window[id].value){
+document.getElementById("err_"+id).innerText="Pflichtfeld!";
+ok=false;
+}else{
+document.getElementById("err_"+id).innerText="";
+}
+});
+if(ok) nextPage(3);
+}
+
+function validatePage3(){
+let ok=true;
+["s1","s2","s3","s4"].forEach(id=>{
+if(!window[id].value){
+document.getElementById("err_"+id).innerText="Pflichtfeld!";
+ok=false;
+}else{
+document.getElementById("err_"+id).innerText="";
+}
+});
+return ok;
+}
+
+function send(){
+if(!validatePage3()) return;
+
+const submitButton = document.querySelector(".submit");
+submitButton.innerText = "Wird versendet…";
+submitButton.disabled = true;
+submitButton.style.background = "#888";
+
+const t1 = c1.checked ? "Verstanden" : "Nicht verstanden";
+const t2 = c2.checked ? "Verstanden" : "Nicht verstanden";
+const t3 = c3.checked ? "Verstanden" : "Nicht verstanden";
+
+const messageContent = 
+    "**Neue Bewerbung:**\n\n" +
+    "**SEITE 1**\n" +
+    "**Text 1:** " + t1 + "\n" +
+    "**Text 2:** " + t2 + "\n" +
+    "**Text 3:** " + t3 + "\n\n" +
+    "**SEITE 2**\n" +
+    "**Twitch Name:** " + twitch.value + "\n" +
+    "**Discord Name:** " + discord.value + "\n" +
+    "**Alter:** " + alter.value + "\n" +
+    "**Watchtime bei Traum2:** " + watchtime.value + "\n\n" +
+    "**Erfahrung als Mod bei welchem Streamer und welche Erfahrungen:** " + erfahrung.value + "\n" +
+    "**Warum Mod:** " + warum.value + "\n\n" +
+    "**SEITE 3**\n" +
+    "**Situation 1:** " + s1.value + "\n" +
+    "**Situation 2:** " + s2.value + "\n" +
+    "**Situation 3:** " + s3.value + "\n" +
+    "**Situation 4:** " + s4.value;
+
+fetch("https://discord.com/api/webhooks/1485054206216900718/aitBjJt3gRDdFlGcicc3lp9B26WohOUQMsQOBQRc92IYwdRZaQQ3dRaIcqZLSVU-TnXa", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: messageContent })
+})
+.then(response => {
+    if(response.ok){
+        submitButton.innerText = "Erfolgreich versendet";
+        submitButton.style.background = "#4CAF50";
+    } else {
+        submitButton.innerText = "Fehler beim Versenden";
+        submitButton.style.background = "#f44336";
+        submitButton.disabled = false;
+    }
+})
+.catch(error => {
+    console.error(error);
+    submitButton.innerText = "Fehler beim Versenden";
+    submitButton.style.background = "#f44336";
+    submitButton.disabled = false;
+});
+}
+</script>
+
+</body>
+</html>
